@@ -1,30 +1,38 @@
-# Simple Notes App for TWS Community
-This is a simple notes app built with React and Django.
+# Dockerized Django Notes App
 
-## Requirements
-1. Python 3.9
-2. Node.js
-3. React
+This is a simple notes application built with Django, containerized using **Docker Compose**. The goal of this project was to learn how to run a Django app in a production-like setup with **multiple services** working together inside Docker.
 
-## Installation
-1. Clone the repository
-```
-git clone https://github.com/LondheShubham153/django-notes-app.git
-```
+---
 
-2. Build the app
-```
-docker build -t notes-app .
-```
+## What’s inside
 
-3. Run the app
-```
-docker run -d -p 8000:8000 notes-app:latest
-```
+The setup uses three containers:
 
-## Nginx
+- **Django + Gunicorn** – the main application server
+- **MySQL** – the database with persistent storage
+- **Nginx** – reverse proxy that forwards traffic to Django
 
-Install Nginx reverse proxy to make this application available
+All services are connected through an internal Docker network, and the database data is stored in a Docker volume.
 
-`sudo apt-get update`
-`sudo apt install nginx`
+---
+
+## Running the project
+
+Clone the repository:
+
+```bash
+git clone https://github.com/<your-username>/dockerized-django-notes-app.git
+cd dockerized-django-notes-app
+Create an .env file in the project root:
+DB_NAME=test_db
+DB_USER=root
+DB_PASSWORD=root
+DB_HOST=db
+DB_PORT=3306  
+
+Build and start the containers:
+docker compose up --build
+
+##   Now the application will be available at:
+
+http://localhost/
